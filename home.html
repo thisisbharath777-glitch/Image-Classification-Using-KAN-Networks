@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+    <style>
+        body {
+            background: #020617;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+        .container {
+            margin-top: 150px;
+        }
+        button {
+            padding: 12px 25px;
+            background: #3b82f6;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🧠 KAN Image Classification</h1>
+    <p>Upload an image and get prediction instantly</p>
+
+    <button onclick="goToPredict()">Start Prediction</button>
+</div>
+
+<script>
+function goToPredict() {
+    window.location.href = "predict.html";
+}
+</script>
+
+</body>
+</html>

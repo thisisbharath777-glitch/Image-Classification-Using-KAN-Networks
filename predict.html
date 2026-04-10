@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction</title>
+    <style>
+        body {
+            background: #111827;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+        img {
+            max-width: 250px;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            background: #22c55e;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🔍 Image Prediction</h1>
+
+<input type="file" id="fileInput" onchange="previewImage()"><br>
+<img id="preview"><br>
+
+<button onclick="predict()">Predict</button>
+
+<h2 id="result"></h2>
+
+<script>
+function previewImage() {
+    let file = document.getElementById("fileInput").files[0];
+    let reader = new FileReader();
+
+    reader.onload = function() {
+        document.getElementById("preview").src = reader.result;
+    };
+
+    reader.readAsDataURL(file);
+}
+
+function predict() {
+    let fileInput = document.getElementById("fileInput");
+    let file = fileInput.files[0];
+
+    if (!file) {
+        alert("Please upload an image first!");
+        return;
+    }
+
+    let formData = new FormData();
+    formData.append("file", file);
+
+    fetch("http://127.0.0.1:5000/predict", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText =
+            "Prediction: " + data.prediction;
+    })
+    .catch(error => {
+        alert("Error connecting to backend!");
+    });
+}
+</script>
+
+</body>
+</html>

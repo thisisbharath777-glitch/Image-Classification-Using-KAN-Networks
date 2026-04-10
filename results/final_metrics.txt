@@ -1,0 +1,26 @@
+KAN Image Classification on CIFAR-10
+===================================
+Best Test Accuracy (%): 79.64
+Accuracy : 0.7964
+Precision: 0.8155
+Recall   : 0.7964
+F1 Score : 0.8000
+
+Classification Report
+=====================
+              precision    recall  f1-score   support
+
+    airplane       0.78      0.84      0.81      1000
+  automobile       0.96      0.87      0.91      1000
+        bird       0.77      0.69      0.73      1000
+         cat       0.54      0.77      0.63      1000
+        deer       0.74      0.85      0.79      1000
+         dog       0.80      0.62      0.70      1000
+        frog       0.92      0.78      0.84      1000
+       horse       0.79      0.88      0.83      1000
+        ship       0.96      0.78      0.86      1000
+       truck       0.89      0.88      0.89      1000
+
+    accuracy                           0.80     10000
+   macro avg       0.82      0.80      0.80     10000
+weighted avg       0.82      0.80      0.80     10000
